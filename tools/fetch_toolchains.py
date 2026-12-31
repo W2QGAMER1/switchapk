@@ -83,10 +83,10 @@ def fetch_to_file(url, path, headers=None, attempts=12):
         req = urllib.request.Request(url, headers=h)
         try:
             auth = req.get_header("Authorization")
-if auth:
-    req.remove_header("Authorization")
-    req.add_unredirected_header("Authorization", auth)
-with urllib.request.urlopen(req) as r:
+            if auth:
+                req.remove_header("Authorization")
+                req.add_unredirected_header("Authorization", auth)
+            with urllib.request.urlopen(req) as r:
                 mode = "ab" if have and r.status == 206 else "wb"
                 with open(path, mode) as f:
                     while True:
